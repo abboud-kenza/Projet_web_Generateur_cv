@@ -1,0 +1,180 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #eeeeee;
+    color: #222222;
+}
+
+h1 {
+    margin: 0 0 24px;
+    text-align: center;
+}
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+fieldset,
+.cv {
+    margin: 0 0 16px;
+    padding: 20px;
+    border: 1px solid #bbbbbb;
+    border-radius: 8px;
+    background-color: white;
+}
+
+legend {
+    padding: 0 8px;
+    font-weight: bold;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+input,
+textarea,
+select {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+    padding: 10px;
+    border: 1px solid #999999;
+    border-radius: 4px;
+    font: inherit;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.experience-item,
+.formation-item {
+    margin-top: 15px;
+    padding: 15px 0;
+    border-top: 1px solid #cccccc;
+}
+
+#ajouter-experience,
+#ajouter-formation {
+    margin-top: 12px;
+    padding: 9px 12px;
+    cursor: pointer;
+}
+
+.cv {
+    border-top: 8px solid #24527a;
+    overflow-wrap: anywhere;
+}
+
+.cv h2 {
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.cv h3 {
+    margin-top: 24px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #cccccc;
+}
+
+.cv h4 {
+    margin-bottom: 5px;
+}
+
+.cv p {
+    margin: 5px 0;
+    white-space: pre-line;
+}
+
+.cv.vert {
+    border-top-color: #287a54;
+}
+
+.cv.bordeaux {
+    border-top-color: #873c4c;
+}
+
+#bouton-imprimer {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 5px;
+    background-color: #24527a;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+#bouton-imprimer:hover {
+    background-color: #183b59;
+}
+
+@media (max-width: 750px) {
+    body {
+        padding: 16px;
+    }
+
+    main {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    #bouton-imprimer {
+        grid-column: 1;
+    }
+}
+
+@media (max-width: 450px) {
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    fieldset,
+    .cv {
+        padding: 14px;
+    }
+}
+
+@media print {
+    body {
+        padding: 0;
+        background-color: white;
+    }
+
+    h1,
+    form,
+    #bouton-imprimer,
+    template {
+        display: none;
+    }
+
+    main {
+        display: block;
+        max-width: none;
+    }
+
+    .cv {
+        border: none;
+        border-top: 8px solid #24527a;
+    }
+}
