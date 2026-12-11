@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
 }
@@ -76,9 +77,16 @@ textarea {
     cursor: pointer;
 }
 
+/* CV : aucune barre en haut */
 .cv {
-    border-top: 8px solid #24527a;
+    border-top: none !important;
     overflow-wrap: anywhere;
+}
+
+.cv.bleu,
+.cv.vert,
+.cv.bordeaux {
+    border-top: none !important;
 }
 
 .cv h2 {
@@ -101,14 +109,20 @@ textarea {
     white-space: pre-line;
 }
 
-.cv.vert {
-    border-top-color: #287a54;
+/* Couleurs des titres selon le thème */
+.cv.bleu h3 {
+    color: #24527a;
 }
 
-.cv.bordeaux {
-    border-top-color: #873c4c;
+.cv.vert h3 {
+    color: #287a54;
 }
 
+.cv.bordeaux h3 {
+    color: #873c4c;
+}
+
+/* Bouton impression */
 #bouton-imprimer {
     grid-column: 1 / -1;
     width: 100%;
@@ -125,6 +139,7 @@ textarea {
     background-color: #183b59;
 }
 
+/* Tablettes */
 @media (max-width: 750px) {
     body {
         padding: 16px;
@@ -140,6 +155,7 @@ textarea {
     }
 }
 
+/* Téléphones */
 @media (max-width: 450px) {
     body {
         padding: 10px;
@@ -155,8 +171,10 @@ textarea {
     }
 }
 
+/* Impression et sauvegarde PDF */
 @media print {
     body {
+        margin: 0;
         padding: 0;
         background-color: white;
     }
@@ -165,16 +183,42 @@ textarea {
     form,
     #bouton-imprimer,
     template {
-        display: none;
+        display: none !important;
     }
 
     main {
         display: block;
+        width: 100%;
         max-width: none;
+        margin: 0;
     }
 
-    .cv {
-        border: none;
-        border-top: 8px solid #24527a;
+    .cv,
+    .cv.bleu,
+    .cv.vert,
+    .cv.bordeaux {
+        margin: 0;
+        padding: 20px;
+        border: none !important;
+        border-top: none !important;
+        border-radius: 0;
+        background-color: white;
+        box-shadow: none;
+        overflow-wrap: anywhere;
+
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .cv.bleu h3 {
+        color: #24527a !important;
+    }
+
+    .cv.vert h3 {
+        color: #287a54 !important;
+    }
+
+    .cv.bordeaux h3 {
+        color: #873c4c !important;
     }
 }

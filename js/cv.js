@@ -1,4 +1,4 @@
-// Afficher toutes les données saisies dans l’aperçu du CV.
+    // Afficher toutes les données saisies dans l'apercu du CV
 export function mettreAJourCV(formulaire, cv, listeCompetences) {
     const donnees = formulaire.elements;
 
@@ -6,7 +6,7 @@ export function mettreAJourCV(formulaire, cv, listeCompetences) {
     document.querySelector("#cv-nom").textContent =
         donnees.nom.value || "Votre nom";
 
-    let coordonnees = [];
+    const coordonnees = [];
 
     if (donnees.courriel.value !== "") {
         coordonnees.push(donnees.courriel.value);
@@ -22,13 +22,13 @@ export function mettreAJourCV(formulaire, cv, listeCompetences) {
 
     document.querySelector("#cv-coordonnees").textContent =
         coordonnees.length > 0
-            ? coordonnees.join(" · ")
-            : "Courriel · Téléphone · Ville";
+            ? coordonnees.join(" - ")
+            : "Courriel - Téléphone - Ville";
 
     document.querySelector("#cv-profil").textContent =
         donnees.profil.value || "Votre profil professionnel";
 
-    // Expériences professionnelles
+    // Experiences professionnelles
     afficherExperiences(formulaire);
 
     // Formations
@@ -40,11 +40,11 @@ export function mettreAJourCV(formulaire, cv, listeCompetences) {
         listeCompetences
     );
 
-    // Modifier le thème du CV
+    // Modifier le theme du CV
     cv.className = "cv " + donnees.couleur.value;
 }
 
-// Afficher toutes les expériences dans l’aperçu.
+// Afficher toutes les expériences dans l'apercu
 export function afficherExperiences(formulaire) {
     const cvExperiences =
         document.querySelector("#cv-experiences");
@@ -52,29 +52,21 @@ export function afficherExperiences(formulaire) {
     const experiences =
         formulaire.querySelectorAll(".experience-item");
 
-    // Effacer l’ancien contenu avant de le reconstruire.
+    // Effacer l'ancien contenu avant de le reconstruire
     cvExperiences.textContent = "";
 
     for (let i = 0; i < experiences.length; i++) {
         const poste =
-            experiences[i].querySelector(
-                '[data-field="poste"]'
-            ).value;
+            experiences[i].querySelector( '[data-field="poste"]').value;
 
         const entreprise =
-            experiences[i].querySelector(
-                '[data-field="entreprise"]'
-            ).value;
+            experiences[i].querySelector('[data-field="entreprise"]' ).value;
 
         const dates =
-            experiences[i].querySelector(
-                '[data-field="dates"]'
-            ).value;
+            experiences[i].querySelector( '[data-field="dates"]' ).value;
 
         const description =
-            experiences[i].querySelector(
-                '[data-field="description"]'
-            ).value;
+            experiences[i].querySelector( '[data-field="description"]' ).value;
 
         if (
             poste === "" &&
@@ -90,7 +82,7 @@ export function afficherExperiences(formulaire) {
 
         const details = document.createElement("p");
 
-        let informations = [];
+        const informations = [];
 
         if (entreprise !== "") {
             informations.push(entreprise);
@@ -100,7 +92,7 @@ export function afficherExperiences(formulaire) {
             informations.push(dates);
         }
 
-        details.textContent = informations.join(" · ");
+        details.textContent = informations.join(" - ");
 
         const texteDescription = document.createElement("p");
         texteDescription.textContent = description;
@@ -111,7 +103,7 @@ export function afficherExperiences(formulaire) {
     }
 }
 
-// Afficher toutes les formations dans l’aperçu.
+// Afficher toutes les formations dans l'apercu
 export function afficherFormations(formulaire) {
     const cvFormations =
         document.querySelector("#cv-formations");
@@ -119,7 +111,7 @@ export function afficherFormations(formulaire) {
     const formations =
         formulaire.querySelectorAll(".formation-item");
 
-    // Effacer l’ancien contenu avant de le reconstruire.
+    // Effacer l'ancien contenu avant de le reconstruire
     cvFormations.textContent = "";
 
     for (let i = 0; i < formations.length; i++) {
@@ -147,11 +139,11 @@ export function afficherFormations(formulaire) {
         }
 
         const titre = document.createElement("h4");
-        titre.textContent = diplome || "Diplôme ou programme";
+        titre.textContent = diplome || "Diplome ou programme";
 
         const details = document.createElement("p");
 
-        let informations = [];
+        const informations = [];
 
         if (etablissement !== "") {
             informations.push(etablissement);
@@ -161,14 +153,14 @@ export function afficherFormations(formulaire) {
             informations.push(dates);
         }
 
-        details.textContent = informations.join(" · ");
+        details.textContent = informations.join(" - ");
 
         cvFormations.appendChild(titre);
         cvFormations.appendChild(details);
     }
 }
 
-// Afficher les compétences sous forme de liste.
+// Afficher les compétences sous forme de liste
 export function afficherCompetences(texte, liste) {
     liste.textContent = "";
 
